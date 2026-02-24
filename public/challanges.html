@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wyzwania</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body style="background-image: url('pictures/picture1.jpg'); 
+             background-size: cover; 
+             background-position: center; 
+             background-repeat: no-repeat; 
+             background-attachment: fixed; 
+             margin: 0;">
+    <div class="container">
+        <h1>Wyzwania na ten tydzień</h1>
+        <ul class="challenges-list">
+            <li data-id="1">
+                <span>7 dni 7 gatunków -Przez tydzień czytasz codziennie fragment książki z innego gatunku (np. fantasy,
+                    kryminał, romans, horror, reportaż, sci-fi, klasyka)</span>
+                <input type="checkbox" class="challenge-tick">
+            </li>
+            <li data-id="2">
+                <span>Wybierz książkę, nie czytając opisu, opinii ani recenzji — kieruj się wyłącznie okładką lub
+                    tytułem.</span>
+                <input type="checkbox" class="challenge-tick">
+            </li>
+            <li data-id="3">
+                <span> Wybierz książkę i przez jeden dzień żyj w jej klimacie.</span>
+                <input type="checkbox" class="challenge-tick">
+            </li>
+            <li data-id="4">
+                <span>Wybierz książkę i stwórz własną ilustrację okładki tylko na podstawie tytułu, bez czytania
+                    opisu.</span>
+                <input type="checkbox" class="challenge-tick">
+            </li>
+            <li data-id="5">
+                <span>Losowo wybierz jedno słowo z książki, które Cię zaintryguje, i stwórz mini opowiadanie lub wiersz
+                    z jego użyciem.</span>
+                <input type="checkbox" class="challenge-tick">
+            </li>
+        </ul>
+
+        <a href="index.html" class="back-button">← Powrót do menu</a>
+    </div>
+
+    <script>
+        const ticks = document.querySelectorAll('.challenge-tick');
+
+
+        ticks.forEach(tick => {
+            const li = tick.parentElement;
+            const id = li.dataset.id;
+            const saved = localStorage.getItem('challenge_' + id);
+            if (saved === 'done') {
+                tick.checked = true;
+                li.classList.add('done');
+            }
+
+            tick.addEventListener('change', () => {
+                if (tick.checked) {
+                    li.classList.add('done');
+                    localStorage.setItem('challenge_' + id, 'done');
+                } else {
+                    li.classList.remove('done');
+                    localStorage.removeItem('challenge_' + id);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

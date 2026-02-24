@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dodaj książkę</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <video autoplay muted loop playsinline id="bgVideo">
+        <source src="pictures/bgg.mp4" type="video/mp4">
+        <source src="pictures/bgg.webm" type="video/webm">
+        <source src="pictures/bgg.ogv" type="video/ogg">
+    </video>
+
+    <style>
+        #bgVideo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.9;
+            pointer-events: none;
+        }
+    </style>
+
+    <h1>Dodaj książkę</h1>
+    <a href="my-books.html" class="back-button">← Powrót</a>
+
+    <!-- FORMULARZ DODAWANIA KSIĄŻKI -->
+    <form id="bookForm" class="centered-form">
+        <label>Tytuł:</label>
+        <input type="text" id="title" minlength="2" required>
+
+        <label>Autor:</label>
+        <input type="text" id="authorInput" placeholder="Wpisz autora..." autocomplete="off" required>
+        <div id="suggestions" class="suggestions"></div>
+        <input type="hidden" id="authorId">
+
+        <button type="submit">Zapisz</button>
+    </form>
+
+    <h2>Autorzy</h2>
+    <ul id="authorList" class="centered-list"></ul>
+
+    <h2>Dodaj nowego autora</h2>
+    <form id="authorForm" class="centered-form">
+        <input type="text" id="authorName" placeholder="Imię i nazwisko autora" required>
+        <button type="submit">Dodaj autora</button>
+    </form>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
