@@ -49,3 +49,6 @@ books.author_id → authors.id
 
 
 Projekt zawiera walidację danych, obsługę błędów oraz strukturę MVC (routes, models).
+
+Autor:
+Maria Wolańska
